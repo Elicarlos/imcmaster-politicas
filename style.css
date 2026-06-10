@@ -1,4 +1,4 @@
-/* Reset & Base Styles */
+/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -6,113 +6,46 @@
 }
 
 :root {
-    --bg-primary: hsl(220, 30%, 97%);
+    --bg-page: hsl(220, 20%, 97%);
     --bg-card: hsl(0, 0%, 100%);
-    --text-primary: hsl(220, 40%, 18%);
-    --text-secondary: hsl(220, 16%, 46%);
-    --accent-color: hsl(210, 100%, 45%);
-    --accent-light: hsl(210, 100%, 96%);
-    --accent-gradient: linear-gradient(135deg, hsl(210, 100%, 45%) 0%, hsl(195, 100%, 40%) 100%);
-    --border-color: hsl(220, 20%, 90%);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
-    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --text-main: hsl(222, 47%, 11%);
+    --text-muted: hsl(215, 16%, 47%);
+    --primary-color: hsl(220, 95%, 50%);
+    --primary-light: hsl(220, 95%, 97%);
+    --border-subtle: hsl(220, 15%, 92%);
+    --max-width: 680px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
     font-family: var(--font-family);
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.6;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.75;
+    padding: 4rem 1.5rem;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Header */
-.app-header {
-    background: var(--accent-gradient);
-    color: white;
-    padding: 3.5rem 1.5rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.app-header::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
-    pointer-events: none;
-}
-
-.header-container {
-    max-width: 800px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-}
-
-.logo-area {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-}
-
-.logo-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 0.5rem;
-    border-radius: 12px;
-    backdrop-filter: blur(8px);
-}
-
-.app-header h1 {
-    font-size: 2.25rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-}
-
-.subtitle {
-    font-size: 1.125rem;
-    opacity: 0.9;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-/* Main Content */
-.main-content {
-    flex: 1;
-    width: 100%;
-    max-width: 800px;
-    margin: -2rem auto 3rem;
-    padding: 0 1.5rem;
-    position: relative;
-    z-index: 2;
-}
-
-.card {
+/* Container Principal */
+.privacy-container {
     background-color: var(--bg-card);
-    padding: 2.5rem 3rem;
-    border-radius: 20px;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border-color);
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    width: 100%;
+    max-width: var(--max-width);
+    padding: 3.5rem 4rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--border-subtle);
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes fadeInUp {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(15px);
     }
     to {
         opacity: 1;
@@ -120,160 +53,169 @@ body {
     }
 }
 
-.meta-info {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-}
-
-.meta-info p {
-    margin-bottom: 1rem;
-}
-
-.meta-info p:last-child {
-    margin-bottom: 0;
-    color: var(--text-primary);
-    font-size: 1.1rem;
-}
-
-.divider {
-    border: 0;
-    height: 1px;
-    background-color: var(--border-color);
-    margin: 2rem 0;
-}
-
-.policy-section {
+/* Header */
+.privacy-header {
     margin-bottom: 2.5rem;
 }
 
-.policy-section:last-of-type {
-    margin-bottom: 0;
+.logo-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
 }
 
-.policy-section h2 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--text-primary);
+.brand-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.heartbeat-icon {
+    stroke-width: 2.5px;
+}
+
+.privacy-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+}
+
+.last-updated {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Intro */
+.intro-text {
+    margin-bottom: 2.5rem;
+}
+
+.intro-text p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
     margin-bottom: 1rem;
+}
+
+.highlight-statement {
+    font-weight: 500;
+    color: var(--text-main) !important;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Grid de Políticas */
+.policy-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.policy-card {
+    background-color: var(--primary-light);
+    border: 1px solid rgba(0, 82, 255, 0.05);
+    padding: 1.75rem;
+    border-radius: 16px;
+    transition: transform 0.2s ease;
+}
+
+.card-icon {
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
-    position: relative;
-    padding-left: 0.85rem;
 }
 
-.policy-section h2::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 15%;
-    height: 70%;
-    width: 4px;
-    background: var(--accent-gradient);
-    border-radius: 2px;
+.policy-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
 }
 
-.policy-section p {
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-size: 1rem;
+.policy-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
 }
 
-.policy-section ul {
-    list-style-type: none;
-    padding-left: 0;
-    margin-bottom: 1rem;
+/* Seções de Detalhes */
+.detail-section {
+    margin-bottom: 2.5rem;
 }
 
-.policy-section li {
-    position: relative;
-    padding-left: 1.5rem;
+.detail-section h2 {
+    font-size: 1.25rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
     margin-bottom: 0.75rem;
-    color: var(--text-secondary);
+}
+
+.detail-section p {
+    color: var(--text-muted);
     font-size: 0.975rem;
 }
 
-.policy-section li::before {
-    content: "•";
-    color: var(--accent-color);
-    font-weight: bold;
-    font-size: 1.25rem;
-    position: absolute;
-    left: 0.25rem;
-    top: -0.1rem;
+/* Footer da Política */
+.privacy-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 2.5rem;
+    margin-top: 3.5rem;
+    text-align: center;
 }
 
-.policy-section strong {
-    color: var(--text-primary);
+.privacy-footer p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
 }
 
-/* Contact Info */
-.contact-box {
+.contact-action {
+    margin-bottom: 2.5rem;
+}
+
+.email-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    background-color: var(--accent-light);
-    color: var(--accent-color);
-    padding: 0.75rem 1.25rem;
-    border-radius: 12px;
-    margin-top: 0.5rem;
-    border: 1px solid rgba(30, 144, 255, 0.15);
-    transition: all 0.2s ease-in-out;
-}
-
-.contact-box:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(30, 144, 255, 0.1);
-    background-color: hsl(210, 100%, 94%);
-}
-
-.email-link {
-    color: var(--accent-color);
+    gap: 0.5rem;
+    background-color: var(--text-main);
+    color: white;
     text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 99px;
+    font-size: 0.9rem;
     font-weight: 600;
-    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-/* Footer */
-.app-footer {
-    text-align: center;
-    padding: 3rem 1.5rem;
-    background-color: white;
-    border-top: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    font-size: 0.875rem;
+.email-btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-1px);
 }
 
-.footer-container {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.tech-info {
-    margin-top: 0.5rem;
+.credits {
     font-size: 0.8rem;
-    opacity: 0.7;
+    color: var(--text-muted);
+    opacity: 0.8;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .app-header {
-        padding: 2.5rem 1rem;
+/* Responsividade */
+@media (max-width: 600px) {
+    body {
+        padding: 1.5rem 1rem;
     }
     
-    .app-header h1 {
-        font-size: 1.8rem;
+    .privacy-container {
+        padding: 2rem 1.75rem;
+        border-radius: 20px;
     }
     
-    .main-content {
-        margin-top: -1.5rem;
-        padding: 0 1rem;
-    }
-    
-    .card {
-        padding: 2rem 1.5rem;
-    }
-    
-    .policy-section h2 {
-        font-size: 1.2rem;
+    .privacy-header h1 {
+        font-size: 1.75rem;
     }
 }
